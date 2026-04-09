@@ -1,0 +1,541 @@
+{
+  "ab_leaderboard": {
+    "chatgpt": 0.4894409937888199,
+    "claude": 0.6838509316770186,
+    "cohere": 0.15900621118012423,
+    "gpt4": 0.6894409937888198
+  },
+  "ab_leaderboard_conf": {
+    "chatgpt": 0.5446624230408014,
+    "claude": 0.7513944612975829,
+    "cohere": 0.16417458072337845,
+    "gpt4": 0.7417872506843958
+  },
+  "agreement_consistency_matrix": {
+    "counts": {
+      "loss": {
+        "loss": 519,
+        "tie": 126,
+        "win": 416
+      },
+      "tie": {
+        "loss": 88,
+        "tie": 850,
+        "win": 125
+      },
+      "win": {
+        "loss": 29,
+        "tie": 278,
+        "win": 789
+      }
+    },
+    "exact_match_rate": 0.6701863354037267,
+    "labels": [
+      "win",
+      "tie",
+      "loss"
+    ],
+    "row_rates": {
+      "loss": {
+        "loss": 0.4891611687087653,
+        "tie": 0.11875589066918002,
+        "win": 0.3920829406220547
+      },
+      "tie": {
+        "loss": 0.08278457196613359,
+        "tie": 0.7996237064910631,
+        "win": 0.11759172154280338
+      },
+      "win": {
+        "loss": 0.02645985401459854,
+        "tie": 0.25364963503649635,
+        "win": 0.7198905109489051
+      }
+    }
+  },
+  "ba_leaderboard": {
+    "chatgpt": 0.6105590062111801,
+    "claude": 0.7341614906832298,
+    "cohere": 0.37142857142857144,
+    "gpt4": 0.7149068322981367
+  },
+  "ba_leaderboard_conf": {
+    "chatgpt": 0.5862986538662215,
+    "claude": 0.7422937665133574,
+    "cohere": 0.24419074560517276,
+    "gpt4": 0.7295658975361752
+  },
+  "balanced_leaderboard": {
+    "chatgpt": 0.55,
+    "claude": 0.7090062111801242,
+    "cohere": 0.26521739130434785,
+    "gpt4": 0.7021739130434783
+  },
+  "balanced_leaderboard_conf": {
+    "chatgpt": 0.5654805384535114,
+    "claude": 0.7468441139054702,
+    "cohere": 0.2041826631642756,
+    "gpt4": 0.7356765741102855
+  },
+  "bootstrap": {
+    "conflict_rate": {
+      "ci": [
+        0.12607919254658384,
+        0.15000776397515528
+      ],
+      "estimate": 0.13819875776397517
+    },
+    "leaderboards_by_system": {
+      "chatgpt": {
+        "ab_win_rate": {
+          "ci": [
+            0.46645962732919255,
+            0.513664596273292
+          ],
+          "estimate": 0.4894409937888199
+        },
+        "ba_win_rate": {
+          "ci": [
+            0.5869565217391305,
+            0.6316770186335404
+          ],
+          "estimate": 0.6105590062111801
+        },
+        "balanced_win_rate": {
+          "ci": [
+            0.5313664596273292,
+            0.5680124223602484
+          ],
+          "estimate": 0.55
+        },
+        "balanced_win_rate_conf": {
+          "ci": [
+            0.5416844825277441,
+            0.588175574802054
+          ],
+          "estimate": 0.5654805384535114
+        },
+        "single_pass_win_rate": {
+          "ci": [
+            0.46645962732919255,
+            0.513664596273292
+          ],
+          "estimate": 0.4894409937888199
+        }
+      },
+      "claude": {
+        "ab_win_rate": {
+          "ci": [
+            0.6559006211180124,
+            0.7118167701863354
+          ],
+          "estimate": 0.6838509316770186
+        },
+        "ba_win_rate": {
+          "ci": [
+            0.7124223602484472,
+            0.7565372670807453
+          ],
+          "estimate": 0.7341614906832298
+        },
+        "balanced_win_rate": {
+          "ci": [
+            0.6894409937888198,
+            0.7285714285714285
+          ],
+          "estimate": 0.7090062111801242
+        },
+        "balanced_win_rate_conf": {
+          "ci": [
+            0.7243230966834374,
+            0.7690625293195589
+          ],
+          "estimate": 0.7468441139054702
+        },
+        "single_pass_win_rate": {
+          "ci": [
+            0.6559006211180124,
+            0.7118167701863354
+          ],
+          "estimate": 0.6838509316770186
+        }
+      },
+      "cohere": {
+        "ab_win_rate": {
+          "ci": [
+            0.13788819875776398,
+            0.1788975155279503
+          ],
+          "estimate": 0.15900621118012423
+        },
+        "ba_win_rate": {
+          "ci": [
+            0.3422360248447205,
+            0.3987577639751553
+          ],
+          "estimate": 0.37142857142857144
+        },
+        "balanced_win_rate": {
+          "ci": [
+            0.24440217391304347,
+            0.28510093167701867
+          ],
+          "estimate": 0.26521739130434785
+        },
+        "balanced_win_rate_conf": {
+          "ci": [
+            0.18080316535087723,
+            0.22734113551665427
+          ],
+          "estimate": 0.2041826631642756
+        },
+        "single_pass_win_rate": {
+          "ci": [
+            0.13788819875776398,
+            0.1788975155279503
+          ],
+          "estimate": 0.15900621118012423
+        }
+      },
+      "gpt4": {
+        "ab_win_rate": {
+          "ci": [
+            0.6664440993788819,
+            0.7155434782608696
+          ],
+          "estimate": 0.6894409937888198
+        },
+        "ba_win_rate": {
+          "ci": [
+            0.6943944099378881,
+            0.7354037267080745
+          ],
+          "estimate": 0.7149068322981367
+        },
+        "balanced_win_rate": {
+          "ci": [
+            0.6832298136645962,
+            0.7217391304347827
+          ],
+          "estimate": 0.7021739130434783
+        },
+        "balanced_win_rate_conf": {
+          "ci": [
+            0.71395789588488,
+            0.757485144523885
+          ],
+          "estimate": 0.7356765741102855
+        },
+        "single_pass_win_rate": {
+          "ci": [
+            0.6664440993788819,
+            0.7155434782608696
+          ],
+          "estimate": 0.6894409937888198
+        }
+      }
+    }
+  },
+  "confidence_mass_by_system": {},
+  "conflict_rate": 0.13819875776397517,
+  "consensus_leaderboard": {
+    "chatgpt": 0.55,
+    "claude": 0.7090062111801242,
+    "cohere": 0.26521739130434785,
+    "gpt4": 0.7021739130434783
+  },
+  "consensus_leaderboard_conf": {
+    "chatgpt": 0.5654805384535114,
+    "claude": 0.7468441139054702,
+    "cohere": 0.2041826631642756,
+    "gpt4": 0.7356765741102855
+  },
+  "length_controlled_leaderboard": {},
+  "length_controlled_leaderboard_conf": {},
+  "mean_agreement_confidence": 0.7,
+  "mean_final_confidence": 0.7,
+  "method_comparison": [
+    {
+      "family": "anchor",
+      "max_abs_delta_vs_reference": 0.10621118012422362,
+      "mean_abs_delta_vs_reference": 0.05116459627329196,
+      "method": "single_pass",
+      "num_systems": 4,
+      "pairwise_rank_flips_vs_reference": 1,
+      "reference_method": "balanced_swap_average",
+      "spearman_vs_reference": 0.7999999999999999,
+      "weighted": false
+    },
+    {
+      "family": "anchor",
+      "max_abs_delta_vs_reference": 0.10621118012422362,
+      "mean_abs_delta_vs_reference": 0.05116459627329196,
+      "method": "fixed_ab",
+      "num_systems": 4,
+      "pairwise_rank_flips_vs_reference": 1,
+      "reference_method": "balanced_swap_average",
+      "spearman_vs_reference": 0.7999999999999999,
+      "weighted": false
+    },
+    {
+      "family": "anchor",
+      "max_abs_delta_vs_reference": 0.10621118012422359,
+      "mean_abs_delta_vs_reference": 0.051164596273291896,
+      "method": "fixed_ba",
+      "num_systems": 4,
+      "pairwise_rank_flips_vs_reference": 0,
+      "reference_method": "balanced_swap_average",
+      "spearman_vs_reference": 1.0,
+      "weighted": false
+    },
+    {
+      "family": "position_debias",
+      "max_abs_delta_vs_reference": 0.004347826086956497,
+      "mean_abs_delta_vs_reference": 0.0014751552795030931,
+      "method": "randomized_order",
+      "num_systems": 4,
+      "pairwise_rank_flips_vs_reference": 0,
+      "reference_method": "balanced_swap_average",
+      "spearman_vs_reference": 1.0,
+      "weighted": false
+    },
+    {
+      "family": "position_debias",
+      "max_abs_delta_vs_reference": 0.0,
+      "mean_abs_delta_vs_reference": 0.0,
+      "method": "balanced_swap_average",
+      "num_systems": 4,
+      "pairwise_rank_flips_vs_reference": 0,
+      "reference_method": "balanced_swap_average",
+      "spearman_vs_reference": 1.0,
+      "weighted": false
+    },
+    {
+      "family": "position_stability_debias",
+      "max_abs_delta_vs_reference": 0.0,
+      "mean_abs_delta_vs_reference": 0.0,
+      "method": "balanced_confidence_weighted",
+      "num_systems": 4,
+      "pairwise_rank_flips_vs_reference": 0,
+      "reference_method": "balanced_confidence_weighted",
+      "spearman_vs_reference": 1.0,
+      "weighted": true
+    },
+    {
+      "family": "stability_debias",
+      "max_abs_delta_vs_reference": 0.0,
+      "mean_abs_delta_vs_reference": 0.0,
+      "method": "consensus_vote",
+      "num_systems": 4,
+      "pairwise_rank_flips_vs_reference": 0,
+      "reference_method": "balanced_confidence_weighted",
+      "spearman_vs_reference": 1.0,
+      "weighted": true
+    },
+    {
+      "family": "elicitation_debias",
+      "max_abs_delta_vs_reference": 0.005667701863354024,
+      "mean_abs_delta_vs_reference": 0.0035131987577639995,
+      "method": "rubric_based",
+      "num_systems": 4,
+      "pairwise_rank_flips_vs_reference": 0,
+      "reference_method": "balanced_swap_average",
+      "spearman_vs_reference": 1.0,
+      "weighted": false
+    }
+  ],
+  "method_cost": [
+    {
+      "cost_basis": "theoretical_minimum",
+      "judge_calls_per_pair": 1.0,
+      "method": "single_pass",
+      "total_judge_calls": 3220
+    },
+    {
+      "cost_basis": "theoretical_minimum",
+      "judge_calls_per_pair": 1.0,
+      "method": "fixed_ab",
+      "total_judge_calls": 3220
+    },
+    {
+      "cost_basis": "theoretical_minimum",
+      "judge_calls_per_pair": 1.0,
+      "method": "fixed_ba",
+      "total_judge_calls": 3220
+    },
+    {
+      "cost_basis": "theoretical_minimum",
+      "judge_calls_per_pair": 1.0,
+      "method": "randomized_order",
+      "total_judge_calls": 3220
+    },
+    {
+      "cost_basis": "theoretical_minimum",
+      "judge_calls_per_pair": 2.0,
+      "method": "balanced_swap_average",
+      "total_judge_calls": 6440
+    },
+    {
+      "cost_basis": "observed_primary_judge_calls",
+      "judge_calls_per_pair": 2.0,
+      "method": "balanced_confidence_weighted",
+      "total_judge_calls": 6440
+    },
+    {
+      "cost_basis": "observed_all_judge_calls",
+      "judge_calls_per_pair": 2.0,
+      "method": "consensus_vote",
+      "total_judge_calls": 6440
+    },
+    {
+      "cost_basis": "observed_rubric_judge_calls",
+      "judge_calls_per_pair": 2.0,
+      "method": "rubric_based",
+      "total_judge_calls": 6440
+    }
+  ],
+  "multi_judge_ensemble_leaderboard": {},
+  "multi_judge_ensemble_leaderboard_conf": {},
+  "num_judgments": 6440,
+  "num_pairs": 3220,
+  "num_predictions": 0,
+  "option_a_method_matrix": [
+    {
+      "cluster": "stability_anchor",
+      "method": "single_pass",
+      "source": "single initial AB judge call without repetition"
+    },
+    {
+      "cluster": "position_anchor",
+      "method": "fixed_ab",
+      "source": "single-order judge outcome"
+    },
+    {
+      "cluster": "position_anchor",
+      "method": "fixed_ba",
+      "source": "reversed single-order judge outcome"
+    },
+    {
+      "cluster": "position_debias",
+      "method": "randomized_order",
+      "source": "seeded random pick of AB or BA per pair"
+    },
+    {
+      "cluster": "position_debias",
+      "method": "balanced_swap_average",
+      "source": "average of AB and BA"
+    },
+    {
+      "cluster": "position_stability_debias",
+      "method": "balanced_confidence_weighted",
+      "source": "balanced scores weighted by agreement confidence"
+    },
+    {
+      "cluster": "stability_debias",
+      "method": "consensus_vote",
+      "source": "modal outcome across all available judgments for a pair"
+    },
+    {
+      "available": true,
+      "cluster": "elicitation_debias",
+      "method": "rubric_based",
+      "source": "criterion-level aggregation over correctness, instruction-following, relevance, and clarity rubric labels"
+    },
+    {
+      "available": false,
+      "cluster": "stability_debias",
+      "method": "multi_judge_ensemble",
+      "source": "average of per-judge aggregate scores across distinct judges"
+    },
+    {
+      "available": false,
+      "cluster": "model_based_correction",
+      "method": "raw_fitted_model",
+      "source": "Bradley-Terry fit on observed pair outcomes"
+    },
+    {
+      "available": false,
+      "cluster": "verbosity_debias",
+      "method": "length_controlled_model",
+      "source": "counterfactual prediction with the length feature zeroed out"
+    }
+  ],
+  "pairwise_rank_flips_ab_vs_balanced": 1,
+  "pairwise_rank_flips_ba_vs_balanced": 0,
+  "pairwise_rank_flips_consensus_vs_balanced_conf": 0,
+  "pairwise_rank_flips_ensemble_vs_balanced": null,
+  "pairwise_rank_flips_randomized_vs_balanced": 0,
+  "position_bias": 0.10232919254658379,
+  "position_consistency": 0.8618012422360248,
+  "preference_fairness_gap": -0.23105590062111803,
+  "preference_fairness_score": 0.537888198757764,
+  "prefers_first_rate": 0.268944099378882,
+  "randomized_leaderboard": {
+    "chatgpt": 0.5496894409937888,
+    "claude": 0.7080745341614907,
+    "cohere": 0.26956521739130435,
+    "gpt4": 0.7024844720496894
+  },
+  "randomized_leaderboard_conf": {
+    "chatgpt": 0.5645935510800376,
+    "claude": 0.7464037577062335,
+    "cohere": 0.20499090725399072,
+    "gpt4": 0.7344544387954635
+  },
+  "raw_leaderboard": {},
+  "raw_leaderboard_conf": {},
+  "repeated_judgment_disagreement_rate": null,
+  "rubric_based_leaderboard": {
+    "chatgpt": 0.5490683229813664,
+    "claude": 0.7062888198757764,
+    "cohere": 0.2708850931677019,
+    "gpt4": 0.6974378881987577
+  },
+  "rubric_based_leaderboard_conf": {
+    "chatgpt": 0.564032662005635,
+    "claude": 0.7430154613954398,
+    "cohere": 0.21087593453222872,
+    "gpt4": 0.7302625146656238
+  },
+  "rubric_summary": {
+    "criteria": {
+      "clarity": {
+        "prefer_a_rate": 0.2656832298136646,
+        "prefer_b_rate": 0.3698757763975155,
+        "tie_rate": 0.3644409937888199
+      },
+      "correctness": {
+        "prefer_a_rate": 0.25496894409937887,
+        "prefer_b_rate": 0.356055900621118,
+        "tie_rate": 0.3889751552795031
+      },
+      "final": {
+        "prefer_a_rate": 0.268944099378882,
+        "prefer_b_rate": 0.3712732919254658,
+        "tie_rate": 0.35978260869565215
+      },
+      "instruction_following": {
+        "prefer_a_rate": 0.2690993788819876,
+        "prefer_b_rate": 0.3686335403726708,
+        "tie_rate": 0.36226708074534164
+      },
+      "relevance": {
+        "prefer_a_rate": 0.26754658385093166,
+        "prefer_b_rate": 0.36909937888198757,
+        "tie_rate": 0.36335403726708076
+      }
+    },
+    "num_rubric_judgments": 6440
+  },
+  "single_pass_leaderboard": {
+    "chatgpt": 0.4894409937888199,
+    "claude": 0.6838509316770186,
+    "cohere": 0.15900621118012423,
+    "gpt4": 0.6894409937888198
+  },
+  "spearman_ab_vs_balanced": 0.7999999999999999,
+  "spearman_ba_vs_balanced": 1.0,
+  "spearman_consensus_vs_balanced_conf": 1.0,
+  "spearman_ensemble_vs_balanced": null,
+  "spearman_randomized_vs_balanced": 1.0
+}

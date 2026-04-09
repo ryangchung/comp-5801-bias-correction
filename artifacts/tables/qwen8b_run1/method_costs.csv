@@ -1,0 +1,10 @@
+method,judge_calls_per_pair,total_judge_calls,cost_basis
+single_pass,1.0,3220,theoretical_minimum
+fixed_ab,1.0,3220,theoretical_minimum
+fixed_ba,1.0,3220,theoretical_minimum
+randomized_order,1.0,3220,theoretical_minimum
+balanced_swap_average,2.0,6440,theoretical_minimum
+balanced_confidence_weighted,2.0,6440,observed_primary_judge_calls
+consensus_vote,2.0,6440,observed_all_judge_calls
+raw_fitted_model,2.0,6440,observed_primary_judge_calls
+length_controlled_model,2.0,6440,observed_primary_judge_calls

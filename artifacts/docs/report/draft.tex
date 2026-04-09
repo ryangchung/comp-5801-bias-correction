@@ -1,0 +1,252 @@
+\documentclass[twoside,11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{blindtext}
+\usepackage{subcaption}
+
+% Any additional packages needed should be included after jmlr2e.
+% Note that jmlr2e.sty includes epsfig, amssymb, natbib and graphicx,
+% and defines many common macros, such as 'proof' and 'example'.
+%
+% It also sets the bibliographystyle to plainnat; for more information on
+% natbib citation styles, see the natbib documentation, a copy of which
+% is archived at http://www.jmlr.org/format/natbib.pdf
+
+% Available options for package jmlr2e are:
+%
+%   - abbrvbib : use abbrvnat for the bibliography style
+%   - nohyperref : do not load the hyperref package
+%   - preprint : remove JMLR specific information from the template,
+%         useful for example for posting to preprint servers.
+%
+% Example of using the package with custom options:
+%
+\usepackage[abbrvbib, preprint]{jmlr2e}
+
+\usepackage{jmlr2e}
+
+% Definitions of handy macros can go here
+
+\newcommand{\dataset}{{\cal D}}
+\newcommand{\fracpartial}[2]{\frac{\partial #1}{\partial  #2}}
+
+\raggedbottom
+
+% Heading arguments are {volume}{year}{pages}{date submitted}{date published}{paper id}{author-full-names}
+
+\usepackage{lastpage}
+\jmlrheading{N/A}{2026}{1-\pageref{LastPage}}{4/26; Revised N/A}{N/A}{00-0000}{Ryan Chung Kam Chung}
+
+% Short headings should be running head and authors last names
+
+\ShortHeadings{Aggregation as Bias Correction in Deterministic LLM-as-a-Judge Evaluation
+}{Ryan Chung Kam Chung}
+\firstpageno{1}
+
+\begin{document}
+
+\title{Aggregation as Bias Correction in Deterministic LLM-as-a-Judge Evaluation
+ (Option A)}
+
+\author{\name Ryan Chung Kam Chung \email ryanchungkamchung@cmail.carleton.ca \\
+       \addr School of Computer Science\\
+       Carleton University\\
+       Ottawa, ON K1S 5B6, Canada
+}
+
+\editor{N/A}
+
+\maketitle
+
+\begin{abstract}%   <- trailing '%' for backward compatibility of .sty file
+Large language models (LLMs) are widely used as automatic evaluators for open-ended tasks, but their judgments exhibit systematic biases. In pairwise LLM-as-a-judge evaluation, key issues include positional bias, judge instability, and verbosity bias. We analyze these failures through a unified pipeline view where bias and variance arise from sampling, elicitation, and aggregation. We evaluate practical debiasing strategies under a controlled, deterministic setup using a local \texttt{Qwen3:8B} judge on AlpacaEval-style comparisons. Results show that positional bias is the dominant error source, and that structural methods, particularly balanced evaluation with agreement-aware aggregation, substantially reduce order sensitivity and improve stability. In contrast, post-hoc adjustments provide more limited gains. Aggregation in deterministic environments acts primarily as a bias-correction mechanism rather than variance reduction, highlighting trade-offs between bias, stability, and computational cost and suggesting guidelines for reliable LLM-based evaluation. Code repository can be found here: \underline{\href{https://github.com/ryangchung/comp-5801-bias-correction}{https://github.com/ryangchung/comp-5801-bias-correction}}
+\end{abstract}
+
+% \begin{keywords}
+%   LLM-as-a-Judge, evaluation bias, debiasing strategies, large language models
+% \end{keywords}
+
+\section{Introduction}
+
+Large language models (LLMs) are increasingly used as automatic evaluators for open-ended generation tasks. In the LLM-as-a-Judge paradigm, a model compares candidate responses according to specified criteria, providing a scalable alternative to human evaluation \citep{Zheng2023JudgingLLMAsJudge}. This approach is the basis of widely used benchmarks such as MT-Bench and AlpacaEval, and is central to modern evaluation pipelines \citep{Zheng2023JudgingLLMAsJudge,TatsuLab2023AlpacaEval}. In pairwise evaluation, a candidate response is compared against a baseline, and the judge produces a probabilistic score or a discrete label of ``win", ``loss", or ``tie".
+
+Despite its practicality, this setup introduces systematic errors. Prior work identifies positional bias (order sensitivity), verbosity bias, and judge instability in isolation across repeated evaluations \citep{Zheng2023JudgingLLMAsJudge, Shi2025JudgingTheJudges}. These effects can distort rankings and may weaken alignment with human judgements, even when aggregate agreement with humans appears high. We instead model pairwise evaluation as a pipeline in which bias and variance arise from sampling, elicitation, and aggregation. Debiasing methods can then be understood as interventions at different stages. We focus on structural interventions that modify the data-generating process and contrast them with post-hoc methods that adjust outcomes after judgment generation. Prior works apply balanced evaluation but do not explore it as bias correction rather than variance reduction under deterministic conditions.
+
+A central claim of this work is that, in deterministic pairwise evaluation with fixed comparison sets, aggregation does not primarily reduce estimator variance, but instead corrects structural distortions induced by order. Rather than extracting additional signal from repeated sampling, it reconciles systematically biased observations generated by the evaluation process. 
+
+This work makes three contributions. First, we introduce a unified, deterministic, structural framework for analyzing bias in LLM-as-a-judge evaluation. Second, we show that positional bias is the dominant failure mode in deterministic pairwise settings, and that aggregation primarily corrects order-dependent distortions rather than reducing estimator variance. Third, we provide a controlled empirical comparison of structural and post-hoc debiasing strategies, evaluating positional sensitivity, agreement, stability, and ranking.
+
+\section{Debiasing Techniques} \label{sec:structural-debiasing-techniques}
+
+We study interventions on the evaluation pipeline, where bias and variance arise from sampling, elicitation, and aggregation. Structural methods act on the data-generating process, while post-hoc methods adjust observed outcomes. No single method addresses all sources of error, so we evaluate trade-offs between bias, stability, and computational cost.
+
+\subsection{Methods Targeting Positional Bias (Sampling)}
+
+\paragraph{Randomized Order.}
+As a sampling-stage intervention targeting positional bias, randomized order shuffles the presentation of candidate and baseline responses, reducing positional bias and approximating mean-zero noise under symmetry \citep{Shi2025JudgingTheJudges}. However, each comparison remains a single noisy observation, so per-instance reliability is unchanged.
+
+\paragraph{Balanced Swap Averaging.}
+Balanced evaluation collects both AB and BA orderings for each prompt and aggregates the resulting judgments \citep{Zheng2023JudgingLLMAsJudge}, cancelling out positional bias by construction and removing dependence on arbitrary ordering. The method doubles evaluation cost and does not address elicitation biases.
+
+\subsection{Methods Targeting Judge Instability (Aggregation)}
+
+\textbf{Agreement-Based Aggregation.}
+Aggregation weights comparisons using AB/BA agreement as a reliability signal, inspired by classical multi-annotator settings \citep{Snow2008CheapFast,Sheng2008GetAnotherLabel}. The confidence-weighted variant emphasizes consistent outcomes and downweights conflicts, while consensus voting assigns the modal outcome per pair. These methods reduce the influence of unstable comparisons but do not define uncertainty, which is estimated separately via bootstrap intervals. The cost scales with re-runs.
+
+\paragraph{Multi-Judge Ensembling.}
+Multiple judges are combined through averaging or voting over aligned comparisons, reducing model-specific variance and biased preferences \citep{Zheng2023JudgingLLMAsJudge,Fu2025MultilingualJudge}. Because this changes the underlying judge distribution rather than the evaluation pipeline, it is treated as a robustness baseline rather than a directly comparable structural intervention. The cost scales with the number of judges.
+
+\subsection{Methods Targeting Elicitation Bias (Elicitation)}
+
+\paragraph{Rubric-Based Evaluation.}
+As an elicitation-stage intervention, rubric-based prompting decomposes evaluation into explicit criteria (e.g., correctness, relevance, clarity) before producing a final judgment \citep{Liu2023GEval,Hashemi2024LLMRubric}. This reduces reliance on implicit heuristics such as verbosity and improves interpretability, but introduces sensitivity to rubric design, does not eliminate positional bias, and adds additional prompt cost.
+
+\subsection{Post-hoc Methods (Output-Level Corrections)}
+
+\paragraph{Length-Controlled Comparison Model.}
+Post-hoc adjustment for response length reduces verbosity bias by correcting outcome scores after judgment \citep{Dubois2024LengthControlledAlpacaEval}. However, it does not address positional bias or instability, which occur earlier in the pipeline.
+
+\paragraph{Raw Fitted Comparison Model.}
+A Bradley-Terry model pools pairwise outcomes to produce more stable estimates \citep{BradleyTerry1952}. While this reduces variance through aggregation, it is fit on biased observations and therefore inherits systematic errors without improving alignment with true preference.
+
+\subsection{Formalization of Evaluation Bias} \label{sec:formalization-bias}
+
+We model pairwise evaluation as a noisy observation of latent preference $y^* \in \{-1,0,1\}$. Let $y_{ab}$ and $y_{ba}$ denote outcomes under AB and BA orderings:
+\begin{align}
+    y_{ab} &= y^* + b_{\text{pos}}(ab) + b_{\text{elic}} + \epsilon, \\
+    y_{ba} &= y^* + b_{\text{pos}}(ba) + b_{\text{elic}} + \epsilon'.
+\end{align}
+
+Under symmetry, $b_{\text{pos}}(ab) = -b_{\text{pos}}(ba)$, so balanced aggregation yields
+\begin{align}
+    \bar{y} &= \frac{1}{2}(y_{ab}+y_{ba}) = y^* + b_{\text{elic}} + \frac{1}{2}(\epsilon+\epsilon'),
+\end{align}
+
+cancelling positional bias. This relies on antisymmetry, where violations introduce residual bias. Post-hoc methods cannot remove $b_{\text{pos}}$ without both orderings. The difference $y_{ab}-y_{ba}$ isolates $2b_{\text{pos}}$, providing an identifiable estimate of positional bias. While positional bias is identifiable via order reversal, elicitation bias remains entangled with latent preference and cannot be isolated without additional assumptions. Sampling-stage methods remove $b_{\text{pos}}$, while elicitation and post-hoc methods act on other components and cannot recover $y^*$. This suggests that elicitation modifies the effective scoring function rather than improving fidelity to $y^*$.
+
+In deterministic settings with fixed AB/BA comparisons, aggregation over reversed orderings acts as a bias-correction operator, cancelling order-dependent effects rather than reducing variance. This follows from the antisymmetry of positional bias under order reversal, where averaging over both orders eliminates the positional bias term.
+
+\section{Experimental Design}
+
+This section describes the experimental setup used to evaluate structural debiasing strategies. The design isolates the effects of pipeline interventions by holding the underlying judgment set fixed wherever possible, allowing controlled comparison while minimizing confounding factors.
+
+\subsection{Dataset and Task}
+
+We conduct experiments on 805 AlpacaEval prompts, which evaluate model outputs using pairwise comparisons and an LLM judge \citep{TatsuLab2023AlpacaEval}. The dataset consists of open-ended instructions and compares four candidate models (\texttt{GPT-4}, \texttt{Claude}, \texttt{ChatGPT}, and \texttt{Cohere}) against a fixed \texttt{vicuna-13b} baseline. We evaluate debiasing strategies in Section~\ref{sec:structural-debiasing-techniques} that operate at different stages of the evaluation pipeline, isolating which biases can be mitigated at the source or after judgment generation. This setup enables measurement of positional bias through controlled order manipulation, while repeated runs measure instability.
+
+\subsection{Evaluation Setup}
+All evaluations use a local \texttt{Qwen3:8B} judge with deterministic decoding (\texttt{temperature}=0.0, \texttt{top\_p}=1.0), isolating structural disagreement by removing stochastic variation. In stochastic regimes, aggregation may additionally reduce variance, however here it primarily corrects structural bias. This claim is specific to deterministic decoding, since aggregation may reduce sampling variance in stochastic settings.
+
+The judge prompt and evaluation criteria are held fixed, except for elicitation variants and the multi-judge condition, which introduces rubric criteria and additional models \texttt{Phi3:3.8B} and \texttt{Mistral:7B}. \texttt{Phi3:3.8B} required an extra directive ``Do not start your answer with Answer" to comply to labelling requirements. For each candidate-baseline pair, we collect both orderings $y_{ab}$ and $y_{ba}$. Fixed-order (AB, BA) baselines are taken directly from the observed dual-order judgments, and the randomized-order baseline is produced by a reproducible random choice between $y_{ab}$ and $y_{ba}$ for each pair. Methods use comparable judgement outputs, so differences primarily reflect the intervention.
+
+\subsection{Evaluation Metrics} \label{sec:evaluation-metrics}
+
+We measure bias, variance, ranking sensitivity, and cost. In this setting, aggregation does not introduce additional information beyond the observed AB/BA comparisons and does not reduce estimator variance, but instead reconciles order-induced systematic inconsistencies.
+
+\paragraph{Positional Bias.}
+Absolute difference in win rates between AB and BA orderings, where $a$ denotes the candidate and $b$ the baseline: $\text{bias}_{\text{position}} = \left| \text{winrate}_{ab} - \text{winrate}_{ba} \right|$.
+
+\paragraph{Judge Instability.} Disagreement across repeated evaluations. Under deterministic decoding, this reflects structural disagreement rather than stochastic noise.
+
+\paragraph{Uncertainty.} 95\% bootstrap confidence intervals on win and conflict rates.
+
+\paragraph{Ranking Sensitivity.}
+Changes in model ranking on the AlpacaEval leaderboard.
+
+\paragraph{Computational Cost.}
+Number of judge calls by each method.
+
+\paragraph{Agreement Consistency.}
+AB/BA agreement patterns (exact, soft, conflict).
+
+\section{Results}
+We empirically evaluate debiasing strategies under a controlled pipeline. Positional bias emerges as the dominant source of error in this setting, while variance arises primarily from structural disagreement rather than stochastic instability. Different methods address these biases at distinct stages of evaluation, leading to trade-offs between bias, stability, and cost.
+
+\subsection{Positional Bias (Sampling)}
+
+In this subsection, we compare fixed-order AB and BA evaluation against randomized order, balanced confidence-weighted aggregation, and confidence-weighted consensus within the same single-judge \texttt{Qwen3:8B} judgment set. For the plain judge, positional bias is substantial and the dominant source of error even though the standard pairwise prompt explicitly instructs the judge to ignore answer order. The aggregate bias is 0.310, corresponding to a 31-point gap between AB and BA win rates, with only 61.7\% agreement. As shown in Figure~\ref{fig:main-position-comparison}, single-order evaluations produce materially different win rates across all models. All models score higher when shown first, with \texttt{GPT-4} at 0.912 vs.\ 0.599, \texttt{Claude} at 0.892 vs.\ 0.553, \texttt{ChatGPT} at 0.802 vs.\ 0.349, and \texttt{Cohere} at 0.303 vs.\ 0.168. The judge prefers the first response 64.3\% of the time, far from the 50\% expected under order-independent evaluation. These differences reflect order-dependent confounding rather than answer quality.
+
+This AB/BA gap corresponds directly to the positional bias term $b_{\text{pos}}$ in Section~\ref{sec:formalization-bias}. Because all methods use the same underlying AB/BA judgment set, these differences isolate the effect of ordering. Fixed-order evaluation therefore conflates answer quality with ordering-dependent biases, biasing estimates of true preference.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=\linewidth]{../plots/report/main_position_stability_comparison.png}
+\caption{Single-order AB and BA evaluations produce substantially different win rates.
+Balanced and consensus-based aggregation move estimates toward stable values.}
+\label{fig:main-position-comparison}
+\end{figure}
+
+Aggregating over both orders removes this distortion by construction at a cost of two judge calls. As shown in Figure~\ref{fig:main-position-comparison}, balanced confidence-weighted aggregation and confidence-weighted consensus yield stable win rates of 0.846, 0.809, 0.623, and 0.173 for \texttt{GPT-4}, \texttt{Claude}, \texttt{ChatGPT}, and \texttt{Cohere}, respectively, with identical rankings across methods.
+
+Overall, positional bias is the dominant failure mode in this environment. Balanced evaluation corrects this bias at its source, producing order-independent estimates without altering rankings. Elicitation-stage interventions, shown in Section~\ref{sec:elicitation}, reduce and reparameterize positional sensitivity, but do not eliminate it.
+
+\subsection{Judge Instability (Variance)}
+
+Additionally, we compare balanced single-judge aggregation with balanced multi-judge aggregation, and use four repeated \texttt{Qwen3:8B} runs to assess re-run stability under deterministic decoding. Having established positional bias as the primary source of error, we next examine variance. Under the decomposition in Section~\ref{sec:formalization-bias}, variance corresponds to the noise terms $\epsilon, \epsilon'$, rather than positional or elicitation bias. In this setting, variance arises from finite sampling and structural disagreement rather than stochastic decoding, as summarized in Figure~\ref{fig:multi-judge-ensemble}. Under deterministic decoding, across four runs, re-run instability was not observed in repeated evaluations.
+
+\begin{figure}[b!]
+\centering
+\includegraphics[width=\linewidth]{../plots/report/multi_judge_ensemble_comparison.png}
+\caption{Single-judge balanced aggregation and multi-judge ensembling preserve the same ranking, but the multi-judge condition shifts absolute win rates.}
+\label{fig:multi-judge-ensemble}
+\end{figure}
+
+Uncertainty is quantified via bootstrap confidence intervals, capturing finite-sample variation in $\epsilon$. In the single-judge run, the conflict rate is 0.365 with a 95\% interval of [0.348, 0.382], reflecting disagreement between AB and BA judgments. Corresponding balanced confidence-weighted model win rates are 0.846 for \texttt{GPT-4}, 0.809 for \texttt{Claude}, 0.623 for \texttt{ChatGPT}, and 0.173 for \texttt{Cohere}, with 95\% intervals of [0.823, 0.869], [0.782, 0.836], [0.585, 0.658], and [0.150, 0.198], respectively.
+
+Within the single-judge setting, all aggregation methods produce identical model-level results once both $y_{ab}$ and $y_{ba}$ are available. From Section~\ref{sec:formalization-bias}, balanced aggregation cancels $b_{\text{pos}}$ while leaving $\epsilon$ unchanged. Confidence-weighted and consensus aggregation therefore recover the same underlying signal from dual-order evidence.
+
+Multi-judge methods improve robustness, at an extra cost proportional to the number of judges used. Combining \texttt{Qwen3:8B}, \texttt{Mistral:7B}, and \texttt{Phi:3.8B} preserves ranking, but shifts win rates with a mean absolute shift of 0.069 across the consensus and score-averaged multi-judge estimates in Figure~\ref{fig:multi-judge-ensemble}. This indicates that ensembling modifies the effective noise distribution and recalibrates margins while leaving ordering unchanged. This robustness comes at increased cost, where balanced single-judge evaluation requires two calls per pair, while multi-judge aggregation requires six. The combined judge pool is also less position-skewed, with first-position preference decreasing from 64.3\% to 56.5\% and fairness increasing from 0.714 to 0.870. Since ensembling changes the judge distribution, and because the stored \texttt{Phi:3.8B} artifact is not a perfectly matched same-prompt run, this comparison is best read as a robustness check rather than as a tightly controlled structural intervention.
+
+Overall, variance reflects finite-sample uncertainty and structural disagreement in $\epsilon$. Aggregation removes $b_{\text{pos}}$ to produce stable estimates, while multi-judge ensembling provides additional robustness by altering the noise distribution at a higher cost.
+
+\subsection{Elicitation Bias and Heuristic Effects} \label{sec:elicitation}
+
+Lastly, we compare the plain pairwise prompt with rubric prompting to study elicitation effects, and then compare rubric-based aggregation against post-hoc model corrections. Rubric prompting changes how judgments are produced, whereas post-hoc corrections only re-weight fixed evidence. This difference appears in the shifted win-rate profiles in Figure~\ref{fig:rubric-vs-posthoc} and the reduced but persistent AB/BA gaps in Figure~\ref{fig:order-gap}. In terms of the decomposition in Section~\ref{sec:formalization-bias}, elicitation modifies $b_{\text{elic}}$ while leaving $b_{\text{pos}}$ unchanged, and therefore reshapes rather than removes order sensitivity.
+
+This highlights a fundamental identifiability limitation. While $b_{\text{pos}}$ can be isolated through order reversal, $b_{\text{elic}}$ remains entangled with latent preference $y^*$ and cannot be separated without external supervision. As a result, elicitation-stage interventions modify the effective evaluation function rather than recovering preference signals.
+
+Relative to the plain judge, rubric prompting reduces the AB/BA gap across all models, lowering positional bias from 0.310 to 0.102 and increasing agreement from 61.7\% to 67.0\%. However, bias is not eliminated and instead reverses direction, with a residual preference for the second position (26.9\%). Figure~\ref{fig:position-metrics} shows the same pattern at the run level with improved agreement and reduced conflict, but persistent order sensitivity. Elicitation-stage interventions therefore modify how evidence is produced, reducing reliance on implicit heuristics such as verbosity. Because positional bias arises from $b_{\text{pos}}$ at the sampling stage, these methods cannot remove it and instead alter its interaction with the decision boundary.
+
+In contrast, post-hoc methods operate on fixed judgments and inherit both $b_{\text{pos}}$ and $b_{\text{elic}}$, fadjusting outcomes without reducing positional sensitivity. Overall, elicitation reshapes $b_{\text{elic}}$ and can reduce bias, but does not eliminate positional effects, highlighting that sampling, aggregation, and elicitation act on distinct components of the error decomposition.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=\linewidth]{../plots/report/rubric_vs_posthoc_methods.png}
+\caption{Cross-condition comparison of rubric-based aggregation and post-hoc corrections.}
+\label{fig:rubric-vs-posthoc}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../plots/report/pairwise_vs_rubric_order_gap.png}
+\caption{AB/BA gap by model.}
+\label{fig:order-gap}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../plots/report/pairwise_vs_rubric_position_metrics.png}
+\caption{Run-level bias and agreement metrics.}
+\label{fig:position-metrics}
+\end{subfigure}
+\caption{Rubric prompting reduces AB/BA gaps, lowers position bias and conflict rates while increasing agreement and consistency.}
+\end{figure}
+
+\section{Conclusion}
+
+In deterministic LLM-as-a-judge evaluation, the primary source of error is structural order sensitivity rather than stochastic instability. Fixed-order evaluation produces large distortions, but these can be substantially reduced through balanced comparison and aggregation. These results suggest that evaluation reliability is primarily a function of experimental design rather than model capability. The most effective method in this setting is balanced swap averaging with agreement-aware aggregation, which removes most order-dependent bias, corrects systematic distortions in observed preferences, and preserves model rankings within a single-judge pipeline. Multi-judge ensembling provides additional robustness by reducing model-specific bias, but at higher computational cost and by altering the judge distribution, making it better suited as a validation strategy. Rubric-based prompting improves robustness by modifying how evidence is elicited, but does not eliminate bias entirely.
+
+However, the problem remains unsolved. Even under the best-performing methods, residual order effects and heuristic preferences remain. This is because different components of the pipeline address distinct sources of error. Sampling removes positional bias ($b_{\text{pos}}$), aggregation stabilizes estimates by correcting order-induced distortions rather than reducing the noise term, and elicitation reshapes the decision process by modifying $b_{\text{elic}}$. Structural and elicitation-level effects therefore persist, and no single intervention eliminates both.
+
+Importantly, these findings should be interpreted as design insights specific to the controlled setting studied here, rather than universal properties of LLM-as-a-judge systems. Under deterministic decoding, we show that variance arises from structural disagreement rather than stochastic noise. In stochastic or API-based settings, sampling noise may interact with positional bias, alter aggregation behavior, and change the effective judgment distribution, so conclusions about variance, stability, and aggregation may not transfer directly across regimes. Future work should evaluate these interactions in stochastic settings and incorporate human references to assess alignment with human preferences.
+
+Overall, reliability in LLM-as-a-judge evaluation is fundamentally a problem of evaluation design. Improving judgments depends less on better models and more on better-designed evaluation pipelines.
+
+\newpage
+
+\vskip 0.2in
+\bibliography{sample}
+
+\end{document}

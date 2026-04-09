@@ -1,0 +1,9 @@
+method,family,weighted,reference_method,num_systems,mean_abs_delta_vs_reference,max_abs_delta_vs_reference,spearman_vs_reference,pairwise_rank_flips_vs_reference
+single_pass,anchor,False,balanced_swap_average,4,0.05116459627329196,0.10621118012422362,0.7999999999999999,1
+fixed_ab,anchor,False,balanced_swap_average,4,0.05116459627329196,0.10621118012422362,0.7999999999999999,1
+fixed_ba,anchor,False,balanced_swap_average,4,0.051164596273291896,0.10621118012422359,1.0,0
+randomized_order,position_debias,False,balanced_swap_average,4,0.0014751552795030931,0.004347826086956497,1.0,0
+balanced_swap_average,position_debias,False,balanced_swap_average,4,0.0,0.0,1.0,0
+balanced_confidence_weighted,position_stability_debias,True,balanced_confidence_weighted,4,0.0,0.0,1.0,0
+consensus_vote,stability_debias,True,balanced_confidence_weighted,4,0.0,0.0,1.0,0
+rubric_based,elicitation_debias,False,balanced_swap_average,4,0.0035131987577639995,0.005667701863354024,1.0,0
