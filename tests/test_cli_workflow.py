@@ -212,7 +212,9 @@ class CliWorkflowTests(unittest.TestCase):
             self.assertEqual(len(instructions), 1)
             self.assertEqual(len(responses), 2)
             selected_id = instructions[0]["instruction_id"]
-            self.assertTrue(all(row["instruction_id"] == selected_id for row in responses))
+            self.assertTrue(
+                all(row["instruction_id"] == selected_id for row in responses)
+            )
 
     def test_merge_judgments_command(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -279,7 +281,12 @@ class CliWorkflowTests(unittest.TestCase):
 
             write_jsonl(
                 instructions_path,
-                [{"instruction_id": "i_ref", "instruction": "Explain gravity with a reference."}],
+                [
+                    {
+                        "instruction_id": "i_ref",
+                        "instruction": "Explain gravity with a reference.",
+                    }
+                ],
             )
             write_jsonl(
                 responses_path,
@@ -417,7 +424,9 @@ class CliWorkflowTests(unittest.TestCase):
             self.assertEqual(judgments[0]["judge_model"], "gpt-4o-mini")
 
     @mock.patch("runtime.ollama.OllamaClient.generate_text")
-    def test_run_judge_no_cache_flag_disables_primary_cache(self, mock_generate: mock.Mock) -> None:
+    def test_run_judge_no_cache_flag_disables_primary_cache(
+        self, mock_generate: mock.Mock
+    ) -> None:
         mock_generate.return_value = OllamaResponse(
             text="A", latency_ms=1, raw={"response": "A"}
         )
@@ -683,7 +692,9 @@ class CliWorkflowTests(unittest.TestCase):
             self.assertIn("position_bias", summary)
             self.assertIn("agreement_consistency_matrix", summary)
             self.assertIn("repeated_judgment_disagreement_rate", summary)
-            self.assertEqual(summary["single_pass_leaderboard"], summary["ab_leaderboard"])
+            self.assertEqual(
+                summary["single_pass_leaderboard"], summary["ab_leaderboard"]
+            )
             self.assertEqual(summary["rubric_summary"]["num_rubric_judgments"], 2)
             self.assertEqual(summary["rubric_based_leaderboard"]["sys_a"], 0.875)
             self.assertEqual(summary["rubric_based_leaderboard"]["sys_b"], 0.125)
@@ -698,13 +709,19 @@ class CliWorkflowTests(unittest.TestCase):
             )
             self.assertIsNone(summary["repeated_judgment_disagreement_rate"])
             self.assertTrue(
-                any(row["method"] == "length_controlled_model" for row in summary["method_cost"])
+                any(
+                    row["method"] == "length_controlled_model"
+                    for row in summary["method_cost"]
+                )
             )
             self.assertTrue(
                 any(row["method"] == "rubric_based" for row in summary["method_cost"])
             )
             self.assertTrue(
-                any(row["method"] == "rubric_based" for row in summary["option_a_method_matrix"])
+                any(
+                    row["method"] == "rubric_based"
+                    for row in summary["option_a_method_matrix"]
+                )
             )
 
     def test_summarize_results_with_multi_judge_ensemble(self) -> None:
@@ -767,7 +784,9 @@ class CliWorkflowTests(unittest.TestCase):
             summary = json.loads(summary_path.read_text(encoding="utf-8"))
             self.assertEqual(summary["multi_judge_ensemble_leaderboard"]["sys_a"], 1.0)
             ensemble_cost = next(
-                row for row in summary["method_cost"] if row["method"] == "multi_judge_ensemble"
+                row
+                for row in summary["method_cost"]
+                if row["method"] == "multi_judge_ensemble"
             )
             self.assertEqual(ensemble_cost["judge_calls_per_pair"], 4.0)
             self.assertEqual(ensemble_cost["total_judge_calls"], 4)
